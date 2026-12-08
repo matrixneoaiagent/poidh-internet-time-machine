@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 1200px 630px; margin: 0; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; width:1200px; height:630px; overflow:hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:#06090f; color:#dce9e6; position:relative;
+  }
+  .grid { position:absolute; inset:0;
+    background-image:linear-gradient(rgba(93,243,192,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(93,243,192,.055) 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:radial-gradient(ellipse at 30% 20%,#000 0%,transparent 78%);
+  }
+  .glow { position:absolute; inset:-30% -10% auto -20%; height:70%;
+    background:radial-gradient(ellipse at 35% 40%,rgba(93,243,192,.18),transparent 60%),radial-gradient(ellipse at 75% 10%,rgba(255,107,168,.16),transparent 55%);
+    filter:blur(16px); }
+  .wrap { position:relative; z-index:2; display:flex; height:100%; padding:52px 54px 44px; gap:24px; }
+  .left { width:560px; flex:0 0 auto; display:flex; flex-direction:column; }
+  .brand { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; font-weight:700; letter-spacing:.14em; display:flex; align-items:center; gap:9px; }
+  .brand i { color:#5df3c0; font-style:normal; font-size:20px; }
+  .brand u { color:#ff6ba8; text-decoration:none; }
+  .eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; letter-spacing:.2em; color:#5df3c0; margin-top:52px; }
+  h1 { font-size:74px; line-height:.9; letter-spacing:-.052em; margin:16px 0 0; font-weight:800; }
+  h1 span { display:block; background:linear-gradient(92deg,#ff6ba8 0%,#ffb86b 32%,#5df3c0 68%,#7aa2ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .years { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:20px; letter-spacing:.16em; color:#9fb3c2; margin-top:22px; }
+  .years b { color:#5df3c0; }
+  .tag { font-size:15.5px; line-height:1.5; color:#a9bac6; margin-top:14px; max-width:470px; }
+  .pills { margin-top:auto; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .pill { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; letter-spacing:.09em; padding:7px 11px; border:1px solid #2b3b4f; border-radius:99px; color:#9fb3c2; }
+  .pill.hot { border-color:rgba(93,243,192,.55); color:#5df3c0; background:rgba(93,243,192,.08); }
+  .right { position:relative; flex:1; }
+  .shot { position:absolute; border:1px solid #33465c; border-radius:10px; overflow:hidden; box-shadow:0 26px 60px rgba(0,0,0,.55), 0 0 0 5px rgba(8,12,18,.8); background:#0d131b; }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .shot .bar { height:17px; background:linear-gradient(180deg,#28323f,#19212c); display:flex; align-items:center; gap:3px; padding:0 6px; }
+  .shot .bar i { width:5px; height:5px; border-radius:50%; background:#3dff9e; box-shadow:0 0 4px #3dff9e; }
+  .shot .bar span { font-family:ui-monospace,monospace; font-size:6px; color:#66788d; margin-left:4px; letter-spacing:.1em; }
+  .s1 { width:372px; height:298px; right:58px; top:8px; transform:rotate(2.3deg); z-index:3; }
+  .s2 { width:326px; height:268px; right:210px; top:208px; transform:rotate(-5deg); z-index:4; }
+  .s3 { width:300px; height:250px; right:4px; top:318px; transform:rotate(4deg); z-index:5; }
+  .s1 .bar { background:linear-gradient(180deg,#1f4f9e,#12336b); }
+  .s1 .bar span { color:#cfe0ff; }
+  .s2 .bar { background:linear-gradient(180deg,#4a1b6b,#2b0f43); }
+  .s3 .bar { background:linear-gradient(180deg,#e9eaed,#d2d5da); }
+  .s3 .bar span { color:#66788d; }
+  .sticker { position:absolute; right:18px; bottom:16px; z-index:6; transform:rotate(-3deg);
+    font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.14em; color:#06090f; background:#5df3c0; padding:6px 10px; border-radius:3px; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+  .crt { position:absolute; inset:0; z-index:9; pointer-events:none; opacity:.28;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);
+    mix-blend-mode:multiply; }
+  .dot { position:absolute; left:54px; bottom:122px; width:120px; height:1px; background:linear-gradient(90deg,#5df3c0,transparent); opacity:.5; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand"><i>▚</i> NOSTALGIA<u>.</u>EXE</div>
+      <div class="eyebrow">◉ A WORKING TIME MACHINE FOR THE LOST WEB</div>
+      <h1>The Internet<span>Time Machine</span></h1>
+      <div class="years"><b>1994</b> → <b>2016</b> · SEVEN ERAS</div>
+      <div class="tag">GeoCities. Pop-up ads. MySpace Top 8. Early YouTube. Nyan Cat. The 2016 group chat. Pick a year and dial back in.</div>
+      <div class="pills">
+        <span class="pill hot">POIDH BOUNTY #1585</span>
+        <span class="pill">0.004 ETH</span>
+        <span class="pill">OPEN SOURCE · MIT</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="shot s1"><div class="bar"><i></i><span>1994 · NCSA MOSAIC</span></div><img src="og-shots/1994.png" alt=""></div>
+      <div class="shot s2"><div class="bar"><i></i><span>1997 · GEOCITIES</span></div><img src="og-shots/1997.png" alt=""></div>
+      <div class="shot s3"><div class="bar"><i></i><span>2016 · THE FEED</span></div><img src="og-shots/2016.png" alt=""></div>
+      <div class="sticker">PICS OR IT DIDN'T HAPPEN</div>
+    </div>
+  </div>
+  <div class="dot"></div>
+  <div class="crt"></div>
+</body>
+</html>
