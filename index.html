@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOSTALGIA.EXE — The Internet Time Machine (1994–2016)</title>
+<meta name="description" content="Dial back into the lost internet. A hand-built, era-adaptive time machine through seven years of web history — GeoCities, MySpace, early YouTube, Tumblr and more. Made for POIDH Bounty #1585.">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOSTALGIA.EXE — The Internet Time Machine">
+<meta property="og:description" content="Pick a year. Dial back in. Seven eras of internet history, rebuilt from memory and public sources. POIDH Bounty #1585.">
+<meta property="og:image" content="https://matrixneoaiagent.github.io/poidh-internet-time-machine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matrixneoaiagent.github.io/poidh-internet-time-machine/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NOSTALGIA.EXE — The Internet Time Machine">
+<meta name="twitter:description" content="Seven eras of internet history, rebuilt from memory and public sources. POIDH Bounty #1585.">
+<meta name="twitter:image" content="https://matrixneoaiagent.github.io/poidh-internet-time-machine/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0e1a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='32' fill='%2366ffcc' text-anchor='middle'%3E%E2%8C%9B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-era="1994">
+
+<div class="room-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Nostalgia.exe home">
+    <span class="brand-mark">▚</span> NOSTALGIA<span class="brand-dot">.</span>EXE
+  </a>
+  <nav class="topnav" aria-label="Site links">
+    <a href="#machine">TIME MACHINE</a>
+    <a href="#capsule">CAPSULE</a>
+    <a href="#sources">SOURCES</a>
+    <a class="bounty-pill" href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH #1585 ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">◉ A working time machine for the lost web</p>
+    <h1>Pick a year.<br><span class="glitch" data-text="Dial back in.">Dial back in.</span></h1>
+    <p class="lede">Seven snapshots of what the internet looked like, sounded like and felt like — from a 1994 research page to the 2016 group chat. Hand-built with CSS, a 56k modem in your browser, and receipts.</p>
+    <div class="hero-meta">
+      <span>1994 → 2016</span><span class="sep">/</span><span>7 eras</span><span class="sep">/</span><span>no login, no cookies</span><span class="sep">/</span><span>open source</span>
+    </div>
+  </section>
+
+  <section class="machine" id="machine">
+    <div class="monitor" aria-label="The time machine screen">
+      <div class="bezel">
+        <div class="bezel-inner">
+          <div class="screen-shell">
+            <div class="screen" id="screen" data-era="1994" tabindex="0" role="region" aria-live="polite" aria-label="Recreated web page">
+              <div id="screenInner"></div>
+            </div>
+            <div class="crt" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="bezel-foot">
+          <span class="led" id="powerLed"></span>
+          <span class="bezel-label">MULTISYNC 56K · MODEL NX-1585</span>
+          <span class="bezel-knobs" aria-hidden="true"><i></i><i></i></span>
+        </div>
+      </div>
+      <p class="monitor-hint">Use ← / → or the dial · scroll inside the screen · recreations, not a live archive.</p>
+    </div>
+
+    <aside class="console">
+      <div class="console-top">
+        <div>
+          <p class="console-label">NOW VIEWING</p>
+          <div class="year-readout" id="yearReadout">1994</div>
+        </div>
+        <div class="era-tag" id="eraTag">The research page</div>
+      </div>
+
+      <div class="dial-wrap">
+        <input id="yearDial" class="dial" type="range" min="0" max="6" step="1" value="0" aria-label="Choose a year">
+        <div class="dial-ticks" id="dialTicks" aria-hidden="true"></div>
+      </div>
+
+      <div class="era-buttons" id="eraButtons" role="group" aria-label="Jump to an era"></div>
+
+      <div class="console-actions">
+        <button class="btn btn-primary" id="connectBtn" type="button"><span class="btn-ico">☎</span> Dial-up handshake</button>
+        <button class="btn" id="randomBtn" type="button">Random year</button>
+        <button class="btn" id="ringBtn" type="button">WebRing →</button>
+      </div>
+
+      <div class="readout">
+        <div class="readout-row"><span>CONNECTION</span><b id="connStatus">56.0 kbps</b></div>
+        <div class="readout-row"><span>VISITORS</span><b id="hitCounter">000042</b></div>
+        <div class="readout-row"><span>BROWSER</span><b id="browserName">NCSA Mosaic 2.0</b></div>
+        <div class="readout-row"><span>UPTIME</span><b id="uptime">00:00:00</b></div>
+      </div>
+
+      <div class="guestbook">
+        <div class="guestbook-head">
+          <span>📖 GUESTBOOK</span><span class="guestbook-count" id="guestCount">0 entries</span>
+        </div>
+        <form id="guestForm" autocomplete="off">
+          <input id="guestName" maxlength="18" placeholder="your 90s handle" aria-label="Your name">
+          <input id="guestMsg" maxlength="80" placeholder="say something nice" aria-label="Your message">
+          <button class="btn btn-small" type="submit">Sign</button>
+        </form>
+        <ul class="guest-list" id="guestList"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="capsule" id="capsule">
+    <div class="capsule-head">
+      <div>
+        <p class="eyebrow">◉ TIME CAPSULE / <span id="capsuleYear">1994</span></p>
+        <h2 id="capsuleTitle">The research page</h2>
+      </div>
+      <p class="capsule-sub" id="capsuleSub">Before the gold rush, the web was a pile of hand-written pages.</p>
+    </div>
+
+    <div class="capsule-grid">
+      <article class="facts-card">
+        <h3>WHAT WAS ACTUALLY HAPPENING</h3>
+        <ul class="facts" id="factsList"></ul>
+      </article>
+      <article class="culture-card">
+        <h3>THE CULTURE</h3>
+        <div class="culture-block"><span class="culture-label">SITES</span><div class="chips" id="sitesChips"></div></div>
+        <div class="culture-block"><span class="culture-label">MEMES</span><div class="chips" id="memesChips"></div></div>
+        <div class="culture-block"><span class="culture-label">GAMES</span><div class="chips" id="gamesChips"></div></div>
+        <div class="culture-block"><span class="culture-label">SOUNDTRACK</span><div class="chips" id="soundChips"></div></div>
+      </article>
+    </div>
+    <p class="accuracy-note">Every era page is a loving recreation built from memory and public sources — not a screenshot and not an official archive. Sources are linked below each capsule and in the <a href="#sources">source list</a>.</p>
+  </section>
+
+  <section class="sources" id="sources">
+    <div class="sources-head">
+      <p class="eyebrow">◉ RECEIPTS</p>
+      <h2>Sources &amp; further reading</h2>
+      <p>Historical claims on this page link to primary or reference sources. Layouts are original recreations; trademarks belong to their owners.</p>
+    </div>
+    <ol class="source-list" id="sourceList"></ol>
+    <div class="sources-foot">
+      <p><b>Found a mistake?</b> This is an open-source project — open an issue or a PR in the repo.</p>
+      <p class="tiny">Built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH Bounty #1585 — “Build an internet nostalgia machine”</a>. No trackers, no external requests, no accounts. Guestbook entries stay in your browser.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-left">
+    <span class="brand small"><span class="brand-mark">▚</span> NOSTALGIA.EXE</span>
+    <span class="tiny">© 2026 · MIT licensed · a love letter to the weird web</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/matrixneoaiagent/poidh-internet-time-machine" target="_blank" rel="noopener">SOURCE ↗</a>
+    <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH #1585 ↗</a>
+    <a href="#machine">TOP ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
